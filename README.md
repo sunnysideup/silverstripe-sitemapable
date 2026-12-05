@@ -8,11 +8,26 @@
 [![License](https://poser.pugx.org/sunnysideup/Sitemapable/license)](https://packagist.org/packages/sunnysideup/Sitemapable)
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/Sitemapable/d/monthly)](https://packagist.org/packages/sunnysideup/Sitemapable)
 
-## Documentation
+## TL;DR
 
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideup/Sitemapable/classes.xhtml)
+Add the following interface to any `DataObject` you want to include in the sitemap.
+
+```php
+use Sunnysideup\Sitemapable\Interfaces\SitemapableInterface;
+
+class MyDataObject extends DataObject implements SitemapableInterface
+{
+    // ...
+}
+```
+
+And they should be added to your sitemap.xml
+
+The interface requires the DataObject to have a `Link` method and an `AbsoluteLink` method.
+
+### That is it?
+
+Yes, that is it. From there, the `_config.php` file in this module will take care of the rest.
 
 ## Requirements
 
